@@ -384,7 +384,7 @@
 
     .modal-sheet {
       width: 100%;
-      max-height: 86dvh;
+      max-height: 88dvh;
       background: #fffdfb;
       border-top-left-radius: 26px;
       border-top-right-radius: 26px;
@@ -464,6 +464,44 @@
       color: var(--text-sub);
       line-height: 1.5;
       margin-top: 6px;
+    }
+
+    .tts-tune-box {
+      background: #faf3ea;
+      border: 1px solid #eadcd0;
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 12px;
+    }
+
+    .slider-row {
+      margin-top: 10px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .slider-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--santa-red);
+    }
+
+    .preview-tts-btn {
+      width: 100%;
+      margin-top: 11px;
+      border: 1.5px solid var(--pine-green);
+      background: #fff;
+      color: var(--pine-green);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 11px;
+      cursor: pointer;
     }
 
     /* 대기 카운트다운 오버레이 */
@@ -960,8 +998,8 @@
 
       <div class="setup-scroll">
         <div class="notice-banner" id="apiStatusBanner">
-          <span id="apiBannerMsg">현재 <b>체험 모드</b>로 설정되어 있어요. Gemini API 키를 넣으면 훨씬 자연스러운 실시간 음성 대화가 가능합니다!</span>
-          <button type="button" id="bannerConfigBtn">키 입력</button>
+          <span id="apiBannerMsg">현재 <b>체험 모드</b>로 설정되어 있어요. <b>⚙️ AI 설정</b>에서 할아버지 목소리를 변경하거나 Gemini API 키를 넣을 수 있어요!</span>
+          <button type="button" id="bannerConfigBtn">설정</button>
         </div>
 
         <div class="form-card">
@@ -1185,11 +1223,11 @@
       </div>
     </section>
 
-    <!-- AI 연결 설정 모달 -->
+    <!-- AI 연결 및 목소리 설정 모달 -->
     <div id="settingsModal" class="modal-backdrop">
       <div class="modal-sheet">
         <div class="modal-header">
-          <h2>🎅 산타 AI 음성 연결 설정</h2>
+          <h2>🎅 산타 목소리 & AI 설정</h2>
           <button type="button" class="close-btn" id="closeSettingsBtn">✕</button>
         </div>
 
@@ -1198,32 +1236,30 @@
           <div class="mode-option" data-engine="live">
             <div class="mode-option-title">
               <span>⚡ Gemini Live 실시간 음성</span>
-              <span class="mode-badge">추천</span>
+              <span class="mode-badge">가장 자연스러움</span>
             </div>
-            <div class="mode-option-desc">WebSocket으로 지연 없이 자연스러운 한국어 산타 목소리로 실시간 대화합니다. (Gemini API 키 필요)</div>
+            <div class="mode-option-desc">진짜 성우 같은 중저음 할아버지 목소리로 실시간 대화합니다. (Gemini API 키 필요)</div>
           </div>
 
           <div class="mode-option" data-engine="cascade">
             <div class="mode-option-title">
-              <span>🎙️ 표준 음성대화 (STT + Gemini + TTS)</span>
+              <span>🎙️ 표준 음성대화 (STT + Gemini + 기기 TTS)</span>
             </div>
-            <div class="mode-option-desc">브라우저 음성인식과 Gemini 텍스트 응답, 기기 TTS를 연결해 대화합니다. (Gemini API 키 필요)</div>
+            <div class="mode-option-desc">기기 음성합성과 Gemini AI를 연결해 대화합니다. (Gemini API 키 필요)</div>
           </div>
 
           <div class="mode-option" data-engine="demo">
             <div class="mode-option-title">
               <span>🎁 키 없이 체험 모드</span>
             </div>
-            <div class="mode-option-desc">API 키 없이도 설정한 아이 정보로 산타 할아버지와 간단한 음성 대화를 바로 테스트할 수 있습니다.</div>
+            <div class="mode-option-desc">API 키 없이 스마트폰 기본 음성으로 산타 전화 대화를 체험합니다.</div>
           </div>
         </div>
 
+        <!-- Gemini API & Live 목소리 설정 -->
         <div id="geminiConfigGroup" style="margin-top: 14px;">
           <label class="form-label" for="apiKeyInput">🔑 Google Gemini API 키</label>
           <input id="apiKeyInput" class="form-input" type="password" placeholder="AIza... 형태의 API 키를 입력하세요" autocomplete="off" />
-          <p class="help-text">
-            키는 현재 기기의 브라우저(localStorage)에만 저장되며 외부 서버로 전송되지 않습니다.
-          </p>
 
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
             <div>
@@ -1235,18 +1271,46 @@
               </select>
             </div>
             <div>
-              <label class="form-label" for="voiceSelect" style="font-size:12.5px;">산타 목소리</label>
+              <label class="form-label" for="voiceSelect" style="font-size:12.5px;">Live 산타 목소리</label>
               <select id="voiceSelect" class="form-select" style="font-size:13px; padding:10px;">
+                <option value="Algenib">Algenib (묵직한 할아버지 추천)</option>
                 <option value="Charon">Charon (차분한 할아버지)</option>
                 <option value="Umbriel">Umbriel (느긋하고 다정함)</option>
-                <option value="Algenib">Algenib (묵직한 할아버지)</option>
+                <option value="Enceladus">Enceladus (부드러운 저음)</option>
                 <option value="Orus">Orus (따뜻하고 또렷함)</option>
               </select>
             </div>
           </div>
         </div>
 
-        <button type="button" id="saveSettingsBtn" class="primary-cta" style="margin-top: 18px; font-size: 17px; padding: 14px;">
+        <!-- 체험/표준 모드용 기기 TTS 할아버지 목소리 튜닝 -->
+        <div id="ttsTuneBox" class="tts-tune-box">
+          <label class="form-label" for="ttsVoiceSelect" style="margin-bottom:6px;">👴 할아버지 목소리 선택 (기기 음성)</label>
+          <select id="ttsVoiceSelect" class="form-select" style="font-size:13px; padding:10px;"></select>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>목소리 굵기 (낮을수록 할아버지 톤)</span>
+              <span id="pitchValLabel">0.62</span>
+            </div>
+            <input id="ttsPitchInput" type="range" min="0.45" max="1.05" step="0.02" value="0.62" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-head">
+              <span>말하기 속도 (느릴수록 여유로운 톤)</span>
+              <span id="rateValLabel">0.86</span>
+            </div>
+            <input id="ttsRateInput" type="range" min="0.70" max="1.10" step="0.02" value="0.86" />
+          </div>
+
+          <button type="button" id="previewTtsBtn" class="preview-tts-btn">🔊 이 목소리로 미리 듣기</button>
+          <p class="help-text">
+            ※ 목록에 남성 목소리가 안 보이면: 폰 <b>[설정 → 일반 → 텍스트 읽어주기(TTS)]</b>에서 기본 엔진을 <b>Google 음성 서비스</b>로 선택해 보세요!
+          </p>
+        </div>
+
+        <button type="button" id="saveSettingsBtn" class="primary-cta" style="margin-top: 16px; font-size: 17px; padding: 14px;">
           설정 저장하기
         </button>
       </div>
@@ -1255,7 +1319,7 @@
 
   <script>
     (() => {
-      const STORAGE_KEY = 'santa_call_settings_v1';
+      const STORAGE_KEY = 'santa_call_settings_v2';
       const state = {
         childName: '민준이',
         childAge: 4,
@@ -1265,7 +1329,10 @@
         engine: 'demo',
         apiKey: '',
         liveModel: 'gemini-4-live',
-        voiceName: 'Charon',
+        voiceName: 'Algenib',
+        ttsVoiceUri: '',
+        ttsPitch: 0.62,
+        ttsRate: 0.86,
 
         isMuted: false,
         isSpeakerOn: true,
@@ -1345,20 +1412,87 @@
         closeSettingsBtn: document.getElementById('closeSettingsBtn'),
         engineOptions: document.getElementById('engineOptions'),
         geminiConfigGroup: document.getElementById('geminiConfigGroup'),
+        ttsTuneBox: document.getElementById('ttsTuneBox'),
         apiKeyInput: document.getElementById('apiKeyInput'),
         liveModelSelect: document.getElementById('liveModelSelect'),
         voiceSelect: document.getElementById('voiceSelect'),
+        ttsVoiceSelect: document.getElementById('ttsVoiceSelect'),
+        ttsPitchInput: document.getElementById('ttsPitchInput'),
+        ttsRateInput: document.getElementById('ttsRateInput'),
+        pitchValLabel: document.getElementById('pitchValLabel'),
+        rateValLabel: document.getElementById('rateValLabel'),
+        previewTtsBtn: document.getElementById('previewTtsBtn'),
         saveSettingsBtn: document.getElementById('saveSettingsBtn'),
       };
 
+      // 한국어 남성 목소리 우선 탐지 (안드로이드 Google TTS: koc, kod / 일반 Male, 남 등)
+      function isMaleKoreanVoice(v) {
+        const n = (v.name + ' ' + v.voiceURI).toLowerCase();
+        return n.includes('koc') || n.includes('kod') || n.includes('male') || n.includes('남') ||
+               n.includes('joon') || n.includes('jinho') || n.includes('minho') || n.includes('hyun');
+      }
+
+      function friendlyVoiceLabel(v) {
+        const raw = v.name || v.voiceURI;
+        const low = raw.toLowerCase();
+        if (low.includes('koc')) return `👨 한국어 남성 1 (${raw})`;
+        if (low.includes('kod')) return `👨 한국어 남성 2 (${raw})`;
+        if (low.includes('ism') || low.includes('kob') || low.includes('female') || low.includes('여')) {
+          return `👩 한국어 여성 (${raw})`;
+        }
+        if (isMaleKoreanVoice(v)) return `👨 ${raw}`;
+        return raw;
+      }
+
+      function getBestKoreanVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        const voices = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('ko'));
+        if (!voices.length) return null;
+
+        if (state.ttsVoiceUri) {
+          const picked = voices.find(v => v.voiceURI === state.ttsVoiceUri);
+          if (picked) return picked;
+        }
+        return voices.find(isMaleKoreanVoice) || voices[0];
+      }
+
+      function populateTtsVoices() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('ko'));
+        el.ttsVoiceSelect.innerHTML = '';
+
+        if (!voices.length) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = '기본 한국어 음성 (자동)';
+          el.ttsVoiceSelect.appendChild(opt);
+          return;
+        }
+
+        // 남성 음성을 목록 맨 위로 정렬
+        const sorted = [...voices].sort((a, b) => (isMaleKoreanVoice(b) ? 1 : 0) - (isMaleKoreanVoice(a) ? 1 : 0));
+        sorted.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          opt.textContent = friendlyVoiceLabel(v);
+          el.ttsVoiceSelect.appendChild(opt);
+        });
+
+        const best = getBestKoreanVoice();
+        if (best) el.ttsVoiceSelect.value = best.voiceURI;
+      }
+
       function loadSettings() {
         try {
-          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem('santa_call_settings_v1') || '{}');
           if (saved.apiKey) state.apiKey = saved.apiKey;
           if (saved.engine) state.engine = saved.engine;
           else if (saved.apiKey) state.engine = 'live';
           if (saved.liveModel) state.liveModel = saved.liveModel;
           if (saved.voiceName) state.voiceName = saved.voiceName;
+          if (saved.ttsVoiceUri) state.ttsVoiceUri = saved.ttsVoiceUri;
+          if (saved.ttsPitch !== undefined) state.ttsPitch = Number(saved.ttsPitch);
+          if (saved.ttsRate !== undefined) state.ttsRate = Number(saved.ttsRate);
           if (saved.childName) el.childNameInput.value = saved.childName;
           if (saved.praise) el.praiseInput.value = saved.praise;
           if (saved.gift) el.giftInput.value = saved.gift;
@@ -1371,6 +1505,7 @@
             setActiveButton(el.delaySelector, 'delay', String(state.delaySec));
           }
         } catch (e) {}
+        populateTtsVoices();
         syncSettingsUI();
       }
 
@@ -1381,6 +1516,9 @@
             engine: state.engine,
             liveModel: state.liveModel,
             voiceName: state.voiceName,
+            ttsVoiceUri: state.ttsVoiceUri,
+            ttsPitch: state.ttsPitch,
+            ttsRate: state.ttsRate,
             childName: el.childNameInput.value.trim(),
             childAge: state.childAge,
             praise: el.praiseInput.value.trim(),
@@ -1394,36 +1532,41 @@
         el.apiKeyInput.value = state.apiKey;
         el.liveModelSelect.value = state.liveModel;
         el.voiceSelect.value = state.voiceName;
+        el.ttsPitchInput.value = state.ttsPitch;
+        el.ttsRateInput.value = state.ttsRate;
+        el.pitchValLabel.textContent = state.ttsPitch.toFixed(2);
+        el.rateValLabel.textContent = state.ttsRate.toFixed(2);
 
         document.querySelectorAll('.mode-option').forEach(opt => {
           opt.classList.toggle('selected', opt.dataset.engine === state.engine);
         });
 
         el.geminiConfigGroup.style.display = state.engine === 'demo' ? 'none' : 'block';
+        el.ttsTuneBox.style.display = state.engine === 'live' ? 'none' : 'block';
 
         if (state.engine === 'live' && state.apiKey) {
           el.modeBadgeText.textContent = 'Live 연결됨';
           el.apiStatusBanner.style.background = '#e7f6ee';
           el.apiStatusBanner.style.borderColor = '#a7dfc0';
           el.apiStatusBanner.style.color = '#145335';
-          el.apiBannerMsg.innerHTML = '<b>Gemini Live 실시간 음성</b>이 활성화되어 있어요. 자연스러운 실시간 통화가 가능합니다!';
-          el.bannerConfigBtn.textContent = '변경';
+          el.apiBannerMsg.innerHTML = '<b>Gemini Live 실시간 음성</b> 활성화됨! (목소리: ' + escapeHtml(state.voiceName) + ')';
+          el.bannerConfigBtn.textContent = '설정';
           el.bannerConfigBtn.style.background = '#1b4d3e';
         } else if (state.engine === 'cascade' && state.apiKey) {
           el.modeBadgeText.textContent = '표준 AI';
           el.apiStatusBanner.style.background = '#e7f6ee';
           el.apiStatusBanner.style.borderColor = '#a7dfc0';
           el.apiStatusBanner.style.color = '#145335';
-          el.apiBannerMsg.innerHTML = '<b>표준 음성대화(STT + Gemini + TTS)</b> 모드입니다.';
-          el.bannerConfigBtn.textContent = '변경';
+          el.apiBannerMsg.innerHTML = '<b>표준 음성대화</b> 모드입니다. <b>⚙️ AI 설정</b>에서 할아버지 목소리를 조절할 수 있어요.';
+          el.bannerConfigBtn.textContent = '설정';
           el.bannerConfigBtn.style.background = '#1b4d3e';
         } else {
           el.modeBadgeText.textContent = '체험 모드';
           el.apiStatusBanner.style.background = '#fff3d1';
           el.apiStatusBanner.style.borderColor = '#f2d488';
           el.apiStatusBanner.style.color = '#6b4c00';
-          el.apiBannerMsg.innerHTML = '현재 <b>체험 모드</b>예요. Gemini API 키를 입력하면 훨씬 자연스러운 실시간 AI 산타와 통화할 수 있어요!';
-          el.bannerConfigBtn.textContent = '키 입력';
+          el.apiBannerMsg.innerHTML = '현재 <b>체험 모드</b>예요. <b>⚙️ AI 설정</b>에서 할아버지 목소리 굵기 변경이나 Gemini 키 입력이 가능해요!';
+          el.bannerConfigBtn.textContent = '목소리 설정';
           el.bannerConfigBtn.style.background = '#e6a817';
         }
       }
@@ -1464,14 +1607,21 @@
       });
 
       const openModal = () => {
+        populateTtsVoices();
         syncSettingsUI();
         el.settingsModal.classList.add('open');
       };
       el.openSettingsBtn.addEventListener('click', openModal);
       el.bannerConfigBtn.addEventListener('click', openModal);
-      el.closeSettingsBtn.addEventListener('click', () => el.settingsModal.classList.remove('open'));
+      el.closeSettingsBtn.addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        el.settingsModal.classList.remove('open');
+      });
       el.settingsModal.addEventListener('click', (e) => {
-        if (e.target === el.settingsModal) el.settingsModal.classList.remove('open');
+        if (e.target === el.settingsModal) {
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          el.settingsModal.classList.remove('open');
+        }
       });
 
       el.engineOptions.addEventListener('click', (e) => {
@@ -1481,6 +1631,31 @@
         document.querySelectorAll('.mode-option').forEach(o => o.classList.remove('selected'));
         opt.classList.add('selected');
         el.geminiConfigGroup.style.display = state.engine === 'demo' ? 'none' : 'block';
+        el.ttsTuneBox.style.display = state.engine === 'live' ? 'none' : 'block';
+      });
+
+      el.ttsPitchInput.addEventListener('input', () => {
+        el.pitchValLabel.textContent = Number(el.ttsPitchInput.value).toFixed(2);
+      });
+      el.ttsRateInput.addEventListener('input', () => {
+        el.rateValLabel.textContent = Number(el.ttsRateInput.value).toFixed(2);
+      });
+
+      el.previewTtsBtn.addEventListener('click', () => {
+        if (!('speechSynthesis' in window)) {
+          alert('이 브라우저는 음성 합성을 지원하지 않습니다.');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const name = el.childNameInput.value.trim() || '민준이';
+        const utter = new SpeechSynthesisUtterance(`허허허~ 우리 ${name} 안녕! 북극 산타 할아버지란다.`);
+        utter.lang = 'ko-KR';
+        utter.pitch = Number(el.ttsPitchInput.value);
+        utter.rate = Number(el.ttsRateInput.value);
+        const voices = window.speechSynthesis.getVoices();
+        const chosen = voices.find(v => v.voiceURI === el.ttsVoiceSelect.value);
+        if (chosen) utter.voice = chosen;
+        window.speechSynthesis.speak(utter);
       });
 
       el.saveSettingsBtn.addEventListener('click', () => {
@@ -1493,8 +1668,12 @@
         state.apiKey = keyVal;
         state.liveModel = el.liveModelSelect.value;
         state.voiceName = el.voiceSelect.value;
+        state.ttsVoiceUri = el.ttsVoiceSelect.value;
+        state.ttsPitch = Number(el.ttsPitchInput.value);
+        state.ttsRate = Number(el.ttsRateInput.value);
         saveSettings();
         syncSettingsUI();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         el.settingsModal.classList.remove('open');
       });
 
@@ -1581,14 +1760,8 @@
 
       function stopRingtone() {
         state.ringActive = false;
-        if (state.ringInterval) {
-          clearInterval(state.ringInterval);
-          state.ringInterval = null;
-        }
-        if (state.vibrateInterval) {
-          clearInterval(state.vibrateInterval);
-          state.vibrateInterval = null;
-        }
+        if (state.ringInterval) { clearInterval(state.ringInterval); state.ringInterval = null; }
+        if (state.vibrateInterval) { clearInterval(state.vibrateInterval); state.vibrateInterval = null; }
         if (navigator.vibrate) navigator.vibrate(0);
       }
 
@@ -1666,9 +1839,10 @@
 
       function buildSantaSystemPrompt() {
         return [
-          '당신은 북극 산타 마을에 사는 인자하고 다정한 산타 할아버지입니다.',
-          '반드시 한국어 표준어 억양으로 자연스럽게 말하세요.',
-          '말투 규칙: "허허허~" 하는 따뜻한 웃음소리를 가끔 자연스럽게 섞고, 아이 눈높이에 맞춰 아주 쉽고 따뜻한 한국어 존댓말과 반말이 섞인 할아버지 말투를 사용하세요.',
+          '당신은 북극 산타 마을에 사는 70대의 인자하고 푸근한 산타 할아버지입니다.',
+          '음성 연기 지시: 나이가 지긋한 할아버지처럼 굵고 따뜻한 중저음 목소리로, 급하지 않게 여유 있고 다정한 속도로 말씀하세요.',
+          '반드시 자연스러운 한국어 표준어 억양으로 말하세요.',
+          '말투 규칙: "허허허~" 하는 따뜻한 할아버지 웃음소리를 가끔 자연스럽게 섞고, 아이 눈높이에 맞춰 아주 쉽고 따뜻한 한국어 존댓말과 반말이 섞인 할아버지 말투를 사용하세요.',
           `지금 통화하는 아이 정보: 이름 "${state.childName}", 나이 ${state.childAge}살.`,
           `올해 잘한 일(칭찬할 점): "${state.praise}".`,
           `아이가 받고 싶어 하는 선물: "${state.gift}".`,
@@ -1785,7 +1959,7 @@
           const speechConfig = {
             voiceConfig: {
               prebuiltVoiceConfig: {
-                voiceName: state.voiceName || 'Charon'
+                voiceName: state.voiceName || 'Algenib'
               }
             }
           };
@@ -2197,14 +2371,12 @@
 
           const utter = new SpeechSynthesisUtterance(text);
           utter.lang = 'ko-KR';
-          utter.pitch = 0.74;
-          utter.rate = 0.92;
+          utter.pitch = state.ttsPitch;
+          utter.rate = state.ttsRate;
           utter.volume = state.isSpeakerOn ? 1.0 : 0.45;
 
-          const voices = window.speechSynthesis.getVoices();
-          const koVoice = voices.find(v => v.lang.includes('ko') && (v.name.includes('Male') || v.name.includes('남')))
-            || voices.find(v => v.lang.includes('ko'));
-          if (koVoice) utter.voice = koVoice;
+          const chosenVoice = getBestKoreanVoice();
+          if (chosenVoice) utter.voice = chosenVoice;
 
           utter.onend = () => {
             state.isSpeakingTts = false;
@@ -2381,7 +2553,10 @@
         draw();
       }
 
-      if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.getVoices();
+        window.speechSynthesis.onvoiceschanged = populateTtsVoices;
+      }
 
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
