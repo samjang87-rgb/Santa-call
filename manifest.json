@@ -1,0 +1,25 @@
+{
+  "name": "산타 할아버지 전화",
+  "short_name": "산타 전화",
+  "description": "아이와 실시간으로 통화하는 산타 할아버지 전화",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff9f2",
+  "theme_color": "#c92a2a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
