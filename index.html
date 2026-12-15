@@ -20,7 +20,6 @@
   <div class="phone-shell">
     <canvas id="snowCanvas"></canvas>
 
-    <!-- 1. 부모님 사전 설정 화면 -->
     <section id="setupScreen" class="screen active">
       <header class="setup-header">
         <div class="header-top">
@@ -32,8 +31,7 @@
             </div>
           </div>
           <button class="settings-pill-btn" id="openSettingsBtn" type="button">
-            <span>⚙️</span>
-            <span id="modeBadgeText">AI 설정</span>
+            <span>⚙️</span><span id="modeBadgeText">AI 설정</span>
           </button>
         </div>
       </header>
@@ -45,12 +43,12 @@
         </div>
 
         <div class="form-card">
-          <label class="form-label" for="childNameInput"><span class="emoji">🧒</span> 아이 이름</label>
+          <label class="form-label" for="childNameInput"><span>🧒</span> 아이 이름</label>
           <input id="childNameInput" class="form-input" type="text" placeholder="예: 민준이" value="민준이" maxlength="12" />
         </div>
 
         <div class="form-card">
-          <div class="form-label"><span class="emoji">🎂</span> 아이 나이 <span style="font-size:12px; color:#8d7a72; font-weight:500;">(기본 4살)</span></div>
+          <div class="form-label"><span>🎂</span> 아이 나이 <span style="font-size:12px;color:#8d7a72;font-weight:500;">(기본 4살)</span></div>
           <div class="age-grid" id="ageSelector">
             <button type="button" class="age-btn" data-age="3">3살</button>
             <button type="button" class="age-btn active" data-age="4">4살</button>
@@ -61,7 +59,7 @@
         </div>
 
         <div class="form-card">
-          <label class="form-label" for="praiseInput"><span class="emoji">🌟</span> 올해 잘한 일 / 칭찬할 점</label>
+          <label class="form-label" for="praiseInput"><span>🌟</span> 올해 잘한 일 / 칭찬할 점</label>
           <textarea id="praiseInput" class="form-textarea" placeholder="예: 밥 잘 먹기, 양치 잘하기">밥 잘 먹기, 양치 잘하기</textarea>
           <div class="chip-row" id="praiseChips">
             <button type="button" class="chip-btn" data-text="밥 편식 안 하고 잘 먹기">🍚 밥 잘 먹기</button>
@@ -72,7 +70,7 @@
         </div>
 
         <div class="form-card">
-          <label class="form-label" for="giftInput"><span class="emoji">🎁</span> 아이가 받고 싶어 하는 선물</label>
+          <label class="form-label" for="giftInput"><span>🎁</span> 아이가 받고 싶어 하는 선물</label>
           <input id="giftInput" class="form-input" type="text" placeholder="예: 변신 로봇" value="변신 로봇" maxlength="30" />
           <div class="chip-row" id="giftChips">
             <button type="button" class="chip-btn" data-text="변신 로봇">🤖 변신 로봇</button>
@@ -83,18 +81,17 @@
         </div>
 
         <div class="form-card">
-          <div class="form-label"><span class="emoji">⏱️</span> 전화 오기까지 대기 시간</div>
+          <div class="form-label"><span>⏱️</span> 전화 오기까지 대기 시간</div>
           <div class="delay-grid" id="delaySelector">
             <button type="button" class="delay-btn" data-delay="0">즉시</button>
             <button type="button" class="delay-btn active" data-delay="5">5초 뒤</button>
             <button type="button" class="delay-btn" data-delay="10">10초 뒤</button>
             <button type="button" class="delay-btn" data-delay="30">30초 뒤</button>
           </div>
-
           <label class="stealth-toggle-box">
             <div class="stealth-toggle-text">
               <b>🔒 가짜 잠금화면으로 숨겨서 기다리기 (추천)</b>
-              카운트 숫자를 숨기고 일반 폰 잠금화면처럼 띄워뒀다가 시간이 되면 갑자기 산타 전화가 울려요!
+              숫자를 숨기고 일반 폰 잠금화면처럼 띄워뒀다가 시간이 되면 갑자기 산타 전화가 울려요!
             </div>
             <input type="checkbox" id="stealthWaitCheckbox" checked />
           </label>
@@ -106,23 +103,16 @@
       </div>
     </section>
 
-    <!-- 일반 대기 오버레이 -->
     <div id="waitingOverlay" class="waiting-overlay">
-      <div style="font-size: 46px;">🎄</div>
-      <h2 style="margin: 10px 0 4px; font-family:'Jua', sans-serif; font-weight:400; font-size:24px;">산타 할아버지께 연결 중...</h2>
-      <p style="margin: 0; font-size: 13.5px; color: rgba(255,255,255,0.78); line-height:1.5;">
-        아이에게 스마트폰을 건네주세요!<br />잠시 후 북극에서 전화가 걸려옵니다.
-      </p>
+      <div style="font-size:46px;">🎄</div>
+      <h2 style="margin:10px 0 4px;font-family:'Jua',sans-serif;font-weight:400;font-size:24px;">산타 할아버지께 연결 중...</h2>
+      <p style="margin:0;font-size:13.5px;color:rgba(255,255,255,0.78);line-height:1.5;">아이에게 스마트폰을 건네주세요!<br />잠시 후 북극에서 전화가 걸려옵니다.</p>
       <div class="waiting-count" id="waitingCountText">5</div>
       <button type="button" class="cancel-wait-btn" id="cancelWaitBtn">예약 취소</button>
     </div>
 
-    <!-- 가짜 잠금화면 위장 대기 오버레이 -->
     <div id="stealthLockOverlay" class="stealth-lock-overlay">
-      <div class="fake-statusbar">
-        <span>5G</span>
-        <span>🔋 89%</span>
-      </div>
+      <div class="fake-statusbar"><span>5G</span><span>🔋 89%</span></div>
       <div class="lock-clock-wrap">
         <div class="lock-icon-small">🔒</div>
         <div class="lock-date" id="lockDateText">12월 15일 화요일</div>
@@ -134,159 +124,109 @@
       </div>
     </div>
 
-    <!-- 2. 가짜 전화 수신 화면 -->
     <section id="incomingScreen" class="screen">
-      <div class="incoming-status">
-        <span class="incoming-dot"></span>
-        <span>수신 전화 · 북극 직통 회선</span>
-      </div>
-
+      <div class="incoming-status"><span class="incoming-dot"></span><span>수신 전화 · 북극 직통 회선</span></div>
       <div class="incoming-center">
         <div class="santa-ring-wrap">
-          <div class="pulse-ring"></div>
-          <div class="pulse-ring"></div>
+          <div class="pulse-ring"></div><div class="pulse-ring"></div>
           <div class="santa-avatar-ring vibrating">
             <svg viewBox="0 0 120 120" width="136" height="136" xmlns="http://www.w3.org/2000/svg">
               <circle cx="60" cy="60" r="60" fill="#ffe7cc"/>
               <path d="M18 120 C22 92, 98 92, 102 120 Z" fill="#d62828"/>
               <path d="M35 98 Q60 112 85 98" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/>
               <circle cx="60" cy="61" r="27" fill="#ffd1b3"/>
-              <circle cx="43" cy="66" r="5" fill="#ff9e9e" opacity="0.65"/>
-              <circle cx="77" cy="66" r="5" fill="#ff9e9e" opacity="0.65"/>
-              <path d="M42 51 Q48 47 53 51" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <path d="M67 51 Q72 47 78 51" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="43" cy="66" r="5" fill="#ff9e9e" opacity="0.65"/><circle cx="77" cy="66" r="5" fill="#ff9e9e" opacity="0.65"/>
+              <path d="M42 51 Q48 47 53 51" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M67 51 Q72 47 78 51" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
               <path d="M44 58 Q48 54 52 58" stroke="#3b2820" stroke-width="2.8" fill="none" stroke-linecap="round"/>
               <path d="M68 58 Q72 54 76 58" stroke="#3b2820" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-              <path d="M32 64 C28 92, 45 106, 60 107 C75 106, 92 92, 88 64 C82 72, 71 74, 60 72 C49 74, 38 72, 32 64 Z" fill="#ffffff"/>
+              <path d="M32 64 C28 92, 45 106, 60 107 C75 106, 92 92, 88 64 C82 72, 71 74, 60 72 C49 74, 38 72, 32 64 Z" fill="#fff"/>
               <path d="M44 68 Q52 62 60 68 Q68 62 76 68 Q68 75 60 71 Q52 75 44 68 Z" fill="#f7f7f7"/>
               <circle cx="60" cy="64" r="5" fill="#f28482"/>
               <path d="M31 46 C34 22, 62 12, 86 24 C95 29, 98 40, 96 47 L89 45 C74 36, 46 36, 31 46 Z" fill="#d62828"/>
-              <rect x="28" y="40" width="64" height="12" rx="6" fill="#ffffff"/>
-              <circle cx="96" cy="46" r="8" fill="#ffffff"/>
+              <rect x="28" y="40" width="64" height="12" rx="6" fill="#fff"/><circle cx="96" cy="46" r="8" fill="#fff"/>
             </svg>
           </div>
         </div>
         <h2 class="caller-name">북극 산타 할아버지 🎅</h2>
         <p class="caller-sub">휴대전화 음성 통화가 걸려왔어요</p>
       </div>
-
       <div class="incoming-actions">
         <div class="call-action-col">
-          <button id="declineCallBtn" class="round-call-btn btn-decline" type="button" aria-label="통화 거절">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/>
-            </svg>
-          </button>
+          <button id="declineCallBtn" class="round-call-btn btn-decline" type="button" aria-label="통화 거절">✕</button>
           <span class="action-label">거절</span>
         </div>
-
         <div class="call-action-col">
-          <button id="acceptCallBtn" class="round-call-btn btn-accept" type="button" aria-label="통화 받기">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99z"/>
-            </svg>
-          </button>
+          <button id="acceptCallBtn" class="round-call-btn btn-accept" type="button" aria-label="통화 받기">📞</button>
           <span class="action-label">통화 받기</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. 실시간 통화 중 화면 -->
     <section id="activeCallScreen" class="screen">
       <div class="active-top">
         <h2 class="active-name">북극 산타 할아버지 🎅</h2>
         <div class="call-timer" id="callTimer">00:00</div>
-        <div class="ai-state-pill" id="aiStatePill">
-          <span class="state-dot"></span>
-          <span id="aiStateText">북극 회선 연결 중...</span>
-        </div>
+        <div class="ai-state-pill" id="aiStatePill"><span class="state-dot"></span><span id="aiStateText">북극 회선 연결 중...</span></div>
       </div>
-
       <div class="active-center">
         <div class="voice-avatar-wrap" id="voiceAvatarWrap">
           <div class="voice-wave"></div>
-          <div class="santa-avatar-ring" style="width:134px; height:134px;">
+          <div class="santa-avatar-ring" style="width:134px;height:134px;">
             <svg viewBox="0 0 120 120" width="128" height="128" xmlns="http://www.w3.org/2000/svg">
               <circle cx="60" cy="60" r="60" fill="#ffe7cc"/>
               <path d="M18 120 C22 92, 98 92, 102 120 Z" fill="#d62828"/>
               <path d="M35 98 Q60 112 85 98" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/>
               <circle cx="60" cy="61" r="27" fill="#ffd1b3"/>
-              <circle cx="43" cy="66" r="5" fill="#ff9e9e" opacity="0.65"/>
-              <circle cx="77" cy="66" r="5" fill="#ff9e9e" opacity="0.65"/>
-              <path d="M42 51 Q48 47 53 51" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-              <path d="M67 51 Q72 47 78 51" stroke="#ffffff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <circle cx="43" cy="66" r="5" fill="#ff9e9e" opacity="0.65"/><circle cx="77" cy="66" r="5" fill="#ff9e9e" opacity="0.65"/>
+              <path d="M42 51 Q48 47 53 51" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M67 51 Q72 47 78 51" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>
               <path d="M44 58 Q48 54 52 58" stroke="#3b2820" stroke-width="2.8" fill="none" stroke-linecap="round"/>
               <path d="M68 58 Q72 54 76 58" stroke="#3b2820" stroke-width="2.8" fill="none" stroke-linecap="round"/>
-              <path d="M32 64 C28 92, 45 106, 60 107 C75 106, 92 92, 88 64 C82 72, 71 74, 60 72 C49 74, 38 72, 32 64 Z" fill="#ffffff"/>
+              <path d="M32 64 C28 92, 45 106, 60 107 C75 106, 92 92, 88 64 C82 72, 71 74, 60 72 C49 74, 38 72, 32 64 Z" fill="#fff"/>
               <path d="M44 68 Q52 62 60 68 Q68 62 76 68 Q68 75 60 71 Q52 75 44 68 Z" fill="#f7f7f7"/>
               <circle cx="60" cy="64" r="5" fill="#f28482"/>
               <path d="M31 46 C34 22, 62 12, 86 24 C95 29, 98 40, 96 47 L89 45 C74 36, 46 36, 31 46 Z" fill="#d62828"/>
-              <rect x="28" y="40" width="64" height="12" rx="6" fill="#ffffff"/>
-              <circle cx="96" cy="46" r="8" fill="#ffffff"/>
+              <rect x="28" y="40" width="64" height="12" rx="6" fill="#fff"/><circle cx="96" cy="46" r="8" fill="#fff"/>
             </svg>
           </div>
         </div>
-
         <div class="transcript-box" id="transcriptBox"></div>
-
         <div class="text-assist-bar" id="textAssistBar">
           <input id="assistTextInput" type="text" placeholder="아이가 말하기 쑥스러워하면 대신 입력..." />
           <button type="button" id="assistSendBtn">전송</button>
         </div>
       </div>
-
       <div class="active-bottom">
         <div class="call-controls-grid">
           <div class="ctrl-item">
             <button id="muteBtn" class="ctrl-btn" type="button" aria-label="음소거">
-              <svg id="muteIconOn" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.36-.98.85C16.52 14.2 14.47 16 12 16s-4.52-1.8-4.93-4.15a.998.998 0 0 0-.98-.85c-.61 0-1.09.54-1 1.14.49 3 2.89 5.35 5.91 5.78V20c0 .55.45 1 1 1s1-.45 1-1v-2.08c3.02-.43 5.42-2.78 5.91-5.78.1-.6-.39-1.14-1-1.14z"/>
-              </svg>
-              <svg id="muteIconOff" style="display:none;" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z"/>
-              </svg>
+              <span id="muteIconOn" style="font-size:22px;">🎙️</span>
+              <span id="muteIconOff" style="display:none;font-size:22px;">🔇</span>
             </button>
             <span class="ctrl-label" id="muteLabel">음소거</span>
           </div>
-
           <div class="ctrl-item">
-            <button id="speakerBtn" class="ctrl-btn active" type="button" aria-label="스피커폰">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-              </svg>
-            </button>
+            <button id="speakerBtn" class="ctrl-btn active" type="button" aria-label="스피커폰"><span style="font-size:22px;">🔊</span></button>
             <span class="ctrl-label">스피커폰</span>
           </div>
-
           <div class="ctrl-item">
-            <button id="captionToggleBtn" class="ctrl-btn active" type="button" aria-label="자막">
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 4H5c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1z"/>
-              </svg>
-            </button>
+            <button id="captionToggleBtn" class="ctrl-btn active" type="button" aria-label="자막"><span style="font-size:15px;font-weight:800;">자막</span></button>
             <span class="ctrl-label">자막</span>
           </div>
         </div>
-
-        <button id="endCallBtn" class="end-call-btn" type="button" aria-label="통화 종료">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.956.956 0 0 1-.29-.7c0-.28.11-.53.29-.71C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/>
-          </svg>
-        </button>
-
+        <button id="endCallBtn" class="end-call-btn" type="button" aria-label="통화 종료" style="font-size:24px;">📵</button>
         <button type="button" class="assist-toggle-btn" id="toggleAssistBtn">직접 글자로 말 걸기 열기</button>
       </div>
     </section>
 
-    <!-- AI 설정 모달 -->
     <div id="settingsModal" class="modal-backdrop">
       <div class="modal-sheet">
         <div class="modal-header">
           <h2>🎅 산타 AI & 목소리 설정</h2>
           <button type="button" class="close-btn" id="closeSettingsBtn">✕</button>
         </div>
-
-        <div class="form-label" style="margin-top:2px;">어떤 AI로 통화할까요?</div>
+        <div class="form-label">어떤 AI로 통화할까요?</div>
         <div class="provider-tabs" id="providerTabs">
           <button type="button" class="provider-tab" data-provider="demo">🎁 체험 모드</button>
           <button type="button" class="provider-tab" data-provider="gemini">✨ Gemini</button>
@@ -304,14 +244,16 @@
               <div class="mode-option-desc">무료 한도가 넉넉하고 안정적으로 대화합니다.</div>
             </div>
           </div>
-
           <label class="form-label" for="geminiKeyInput" style="margin-top:10px;">🔑 Google Gemini API 키</label>
-          <input id="geminiKeyInput" class="form-input" type="password" placeholder="AIza... 형태의 API 키" autocomplete="off" />
-
-          <div id="geminiLiveOptions" style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
+          <div class="key-row">
+            <input id="geminiKeyInput" class="form-input" type="password" placeholder="AIza... 키 입력" autocomplete="off" />
+            <button type="button" id="testGeminiBtn" class="key-test-btn">키 테스트</button>
+          </div>
+          <div id="geminiTestMsg" class="key-test-msg"></div>
+          <div id="geminiLiveOptions" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
             <div>
               <label class="form-label" for="liveModelSelect" style="font-size:12.5px;">Live 모델</label>
-              <select id="liveModelSelect" class="form-select" style="font-size:13px; padding:10px;">
+              <select id="liveModelSelect" class="form-select" style="font-size:13px;padding:10px;">
                 <option value="gemini-4-live">gemini-4-live</option>
                 <option value="gemini-3.8-live">gemini-3.8-live</option>
                 <option value="gemini-2.5-flash-native-audio-preview-12-2025">gemini-2.5-native-audio</option>
@@ -319,7 +261,7 @@
             </div>
             <div>
               <label class="form-label" for="voiceSelect" style="font-size:12.5px;">산타 목소리</label>
-              <select id="voiceSelect" class="form-select" style="font-size:13px; padding:10px;">
+              <select id="voiceSelect" class="form-select" style="font-size:13px;padding:10px;">
                 <option value="Algenib">Algenib (묵직한 할아버지)</option>
                 <option value="Charon">Charon (차분한 할아버지)</option>
                 <option value="Umbriel">Umbriel (느긋하고 다정함)</option>
@@ -341,15 +283,17 @@
               <div class="mode-option-desc">gpt-4o-mini로 대화하여 비용이 매우 저렴하고 안정적입니다.</div>
             </div>
           </div>
-
           <label class="form-label" for="openaiKeyInput" style="margin-top:10px;">🔑 OpenAI (ChatGPT) API 키</label>
-          <input id="openaiKeyInput" class="form-input" type="password" placeholder="sk-... 형태의 OpenAI API 키" autocomplete="off" />
-          <p class="help-text">※ ChatGPT 월 구독(Plus)과는 별개로 <b>platform.openai.com</b> 에서 API 크레딧 충전 후 발급한 키가 필요합니다.</p>
-
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+          <div class="key-row">
+            <input id="openaiKeyInput" class="form-input" type="password" placeholder="sk-... 키 입력" autocomplete="off" />
+            <button type="button" id="testOpenaiBtn" class="key-test-btn">키 테스트</button>
+          </div>
+          <div id="openaiTestMsg" class="key-test-msg"></div>
+          <p class="help-text">※ ChatGPT 월 구독(Plus)과 별개로 <b>platform.openai.com</b> 에서 API 크레딧 충전 후 발급한 키가 필요합니다.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;">
             <div id="openaiRealtimeModelWrap">
               <label class="form-label" for="openaiRealtimeModelSelect" style="font-size:12.5px;">Realtime 모델</label>
-              <select id="openaiRealtimeModelSelect" class="form-select" style="font-size:13px; padding:10px;">
+              <select id="openaiRealtimeModelSelect" class="form-select" style="font-size:13px;padding:10px;">
                 <option value="gpt-realtime-2.1-mini">gpt-realtime-2.1-mini</option>
                 <option value="gpt-realtime-2.1">gpt-realtime-2.1</option>
                 <option value="gpt-realtime-1.5">gpt-realtime-1.5</option>
@@ -357,7 +301,7 @@
             </div>
             <div id="openaiStandardModelWrap" style="display:none;">
               <label class="form-label" for="openaiChatModelSelect" style="font-size:12.5px;">ChatGPT 모델</label>
-              <select id="openaiChatModelSelect" class="form-select" style="font-size:13px; padding:10px;">
+              <select id="openaiChatModelSelect" class="form-select" style="font-size:13px;padding:10px;">
                 <option value="gpt-4o-mini">gpt-4o-mini (추천)</option>
                 <option value="gpt-4.1-mini">gpt-4.1-mini</option>
                 <option value="gpt-5-mini">gpt-5-mini</option>
@@ -365,7 +309,7 @@
             </div>
             <div>
               <label class="form-label" for="openaiVoiceSelect" style="font-size:12.5px;">ChatGPT 목소리</label>
-              <select id="openaiVoiceSelect" class="form-select" style="font-size:13px; padding:10px;">
+              <select id="openaiVoiceSelect" class="form-select" style="font-size:13px;padding:10px;">
                 <option value="ash">ash (묵직한 할아버지 추천)</option>
                 <option value="cedar">cedar (따뜻하고 자연스러움)</option>
                 <option value="echo">echo (차분한 남성)</option>
@@ -373,7 +317,6 @@
               </select>
             </div>
           </div>
-
           <label class="checkbox-row" id="useOpenAiTtsRow">
             <input type="checkbox" id="useOpenAiTtsCheckbox" checked />
             <span>OpenAI AI 할아버지 목소리 사용 (끄면 무료 기기 음성)</span>
@@ -382,7 +325,7 @@
 
         <div id="ttsTuneBox" class="tts-tune-box">
           <label class="form-label" for="ttsVoiceSelect" style="margin-bottom:6px;">👴 기기 할아버지 목소리 선택</label>
-          <select id="ttsVoiceSelect" class="form-select" style="font-size:13px; padding:10px;"></select>
+          <select id="ttsVoiceSelect" class="form-select" style="font-size:13px;padding:10px;"></select>
           <div class="slider-row">
             <div class="slider-head"><span>목소리 굵기 (낮을수록 할아버지 톤)</span><span id="pitchValLabel">0.62</span></div>
             <input id="ttsPitchInput" type="range" min="0.45" max="1.05" step="0.02" value="0.62" />
@@ -395,7 +338,7 @@
           <p class="help-text">※ 목록에 여성 목소리만 보이면: 폰 <b>[설정 → 일반 → 텍스트 읽어주기(TTS)]</b> 기본 엔진을 <b>Google 음성 서비스</b>로 바꿔보세요!</p>
         </div>
 
-        <button type="button" id="saveSettingsBtn" class="primary-cta" style="margin-top: 16px; font-size: 17px; padding: 14px;">설정 저장하기</button>
+        <button type="button" id="saveSettingsBtn" class="primary-cta" style="margin-top:16px;font-size:17px;padding:14px;">설정 저장하기</button>
       </div>
     </div>
   </div>
